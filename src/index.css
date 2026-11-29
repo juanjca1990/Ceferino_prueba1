@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap');
 
 :root {
-  font-family: 'DM Sans', 'Segoe UI', sans-serif;
+  font-family: 'Proxima Nova', 'DM Sans', 'Segoe UI', sans-serif;
   color: #2b2d33;
   background: #fff;
   font-synthesis: none;
@@ -18,10 +18,33 @@
   --yellow: #f6b21b;
   --sans: 'DM Sans', 'Segoe UI', sans-serif;
   --serif: 'Playfair Display', Georgia, serif;
+  --title: 'Termina', 'DM Sans', 'Segoe UI', sans-serif;
+  --subtitle: 'Proxima Nova', 'DM Sans', 'Segoe UI', sans-serif;
 }
 
 * {
   box-sizing: border-box;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--title);
+}
+
+.eyebrow,
+.hero-description,
+.section-intro,
+.comfort-description,
+.about-copy > p,
+.contact-inner > p,
+footer,
+nav,
+.button {
+  font-family: var(--subtitle);
 }
 
 html {

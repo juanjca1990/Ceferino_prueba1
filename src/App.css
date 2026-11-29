@@ -1147,15 +1147,118 @@ main {
   gap: 10px;
 }
 
-.contact-button-email {
-  border: 1px solid rgba(255, 255, 255, 0.58);
-  background: transparent;
-  color: #fff;
+.contact-form {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 560px);
+  display: grid;
+  gap: 16px;
+  margin-top: 24px;
+  text-align: left;
 }
 
-.contact-button-email:hover {
-  background: var(--yellow);
+.contact-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.contact-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+}
+
+.contact-field-full {
+  grid-column: 1 / -1;
+}
+
+.contact-field input,
+.contact-field textarea {
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.62);
+  border-radius: 4px;
+  padding: 11px 12px;
+  background: #fff;
   color: var(--ink);
+  font: inherit;
+}
+
+.contact-field textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.contact-field input:focus-visible,
+.contact-field textarea:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
+}
+
+.contact-form .button:disabled,
+.contact-back-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.contact-step-copy,
+.contact-otp-timer,
+.contact-complete p {
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.contact-otp-timer {
+  margin-top: -7px;
+}
+
+.contact-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.contact-back-button {
+  border: 0;
+  padding: 10px 0;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.contact-back-button:focus-visible {
+  outline: 2px solid var(--yellow);
+  outline-offset: 3px;
+}
+
+.contact-inner > .contact-status {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 560px);
+  margin: 14px 0 0;
+  font-size: 13px;
+  text-align: left;
+}
+
+.contact-inner > p.contact-status-error {
+  color: #ffe0e0;
+}
+
+.contact-inner > p.contact-status-success {
+  color: #e4ffd9;
+}
+
+.contact-complete {
+  text-align: center;
 }
 
 .contact-decoration {
@@ -1614,6 +1717,23 @@ main {
   .contact-button {
     width: 100%;
     font-size: 12px;
+  }
+
+  .contact-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-field-full {
+    grid-column: auto;
+  }
+
+  .contact-form-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .contact-back-button {
+    align-self: center;
   }
 
   .contact-decoration {

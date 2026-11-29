@@ -38,7 +38,7 @@ main {
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: var(--lime);
+  background: var(--yellow);
   font-size: 18px;
   line-height: 1;
   letter-spacing: -1.5px;
@@ -67,7 +67,7 @@ main {
 
 .navigation a:not(.nav-contact):hover,
 .text-link:hover {
-  color: var(--purple);
+  color: var(--blue);
 }
 
 .nav-contact {
@@ -81,9 +81,9 @@ main {
 }
 
 .nav-contact:hover {
-  background: var(--ink);
+  background: var(--blue);
   color: white;
-  border-color: var(--ink);
+  border-color: var(--blue);
 }
 
 .arrow-icon {
@@ -177,7 +177,7 @@ main {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--purple);
+  background: var(--blue);
 }
 
 .hero h1 {
@@ -224,12 +224,13 @@ main {
 }
 
 .button-dark {
-  background: var(--ink);
+  background: var(--blue);
   color: white;
 }
 
 .button-dark:hover {
-  background: var(--purple);
+  background: var(--yellow);
+  color: var(--ink);
 }
 
 .text-link {
@@ -260,18 +261,18 @@ main {
   margin-left: -4px;
   border: 2px solid var(--paper);
   border-radius: 50%;
-  background: #d3a18a;
+  background: var(--yellow);
   color: white;
   font-family: var(--serif);
   font-size: 14px;
 }
 
 .avatar-stack span:nth-child(2) {
-  background: #8c9b73;
+  background: var(--blue);
 }
 
 .avatar-stack span:nth-child(3) {
-  background: #7d7797;
+  background: var(--ink);
 }
 
 .hero-note p {
@@ -293,7 +294,7 @@ main {
   inset: 3% 0 2% 5%;
   z-index: -2;
   border-radius: 48% 52% 47% 53% / 48% 45% 55% 52%;
-  background: #eeece6;
+  background: #eef0f5;
   content: '';
   transform: rotate(-9deg);
 }
@@ -324,7 +325,7 @@ main {
   justify-content: space-between;
   overflow: hidden;
   padding: 19px 21px;
-  background: var(--purple);
+  background: var(--blue);
   color: #f7f4ed;
   transform: rotate(-9deg);
 }
@@ -368,7 +369,7 @@ main {
   width: 17px;
   height: 17px;
   border-radius: 50%;
-  background: var(--lime);
+  background: var(--yellow);
 }
 
 .art-card-front {
@@ -379,7 +380,7 @@ main {
   flex-direction: column;
   justify-content: space-between;
   padding: 17px 20px;
-  background: var(--lime);
+  background: var(--yellow);
   color: var(--ink);
   transform: rotate(7deg);
 }
@@ -424,7 +425,7 @@ main {
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  background: #f2a88f;
+  background: var(--yellow);
   color: var(--ink);
   line-height: 1.35;
   transform: rotate(10deg);
@@ -458,7 +459,7 @@ main {
 
 .art-caption span {
   margin-right: 8px;
-  color: var(--purple);
+  color: var(--blue);
 }
 
 .trust-bar {
@@ -577,7 +578,7 @@ main {
   width: 100%;
   padding: 0;
   border: 0;
-  background: #e9e8e6;
+  background: var(--soft);
   cursor: zoom-in;
 }
 
@@ -647,7 +648,7 @@ main {
   overflow: hidden;
   margin-top: 72px;
   padding: clamp(30px, 6vw, 72px);
-  background: #282520;
+  background: var(--ink);
 }
 
 .fleet-range::after {
@@ -655,8 +656,8 @@ main {
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(90deg, rgba(15, 17, 18, 0.58), rgba(15, 17, 18, 0.12)),
-    linear-gradient(0deg, rgba(15, 17, 18, 0.4), transparent 72%);
+    linear-gradient(90deg, rgba(16, 42, 130, 0.62), rgba(16, 42, 130, 0.12)),
+    linear-gradient(0deg, rgba(43, 45, 51, 0.48), transparent 72%);
   content: '';
 }
 
@@ -765,7 +766,7 @@ main {
   height: clamp(280px, 32vw, 420px);
   margin: 0;
   overflow: hidden;
-  background: #e7e2da;
+  background: var(--soft);
 }
 
 .comfort-accessibility-image img {
@@ -800,7 +801,7 @@ main {
   aspect-ratio: 4 / 3;
   display: block;
   object-fit: cover;
-  background: #e7e2da;
+  background: var(--soft);
 }
 
 .onboard-service-card h3 {
@@ -906,8 +907,8 @@ main {
 }
 
 .project-art-casa {
-  background: #d9e3ce;
-  color: #31432b;
+  background: var(--yellow);
+  color: var(--blue);
 }
 
 .casa-label {
@@ -926,7 +927,7 @@ main {
   width: 160px;
   height: 160px;
   border-radius: 50%;
-  background: #efb37a;
+  background: var(--blue);
 }
 
 .casa-leaf {
@@ -939,8 +940,8 @@ main {
 }
 
 .project-art-marea {
-  background: #d4c8ed;
-  color: #402766;
+  background: var(--blue);
+  color: var(--yellow);
 }
 
 .marea-orbit {
@@ -949,7 +950,7 @@ main {
   height: 190px;
   display: grid;
   place-items: center;
-  border: 1px solid rgba(64, 39, 102, 0.45);
+  border: 1px solid rgba(246, 178, 27, 0.55);
   border-radius: 50%;
   font-family: var(--serif);
   font-size: 91px;
@@ -962,7 +963,7 @@ main {
   position: absolute;
   width: 135px;
   height: 135px;
-  border: 1px solid rgba(64, 39, 102, 0.35);
+  border: 1px solid rgba(246, 178, 27, 0.4);
   border-radius: 50%;
   content: '';
 }
@@ -977,7 +978,7 @@ main {
   right: 12%;
   bottom: 17%;
   padding: 7px 12px;
-  background: #f3eddf;
+  background: var(--yellow);
   font-family: var(--serif);
   font-size: 21px;
   font-style: italic;
@@ -1073,7 +1074,7 @@ main {
 }
 
 .about-signature strong {
-  color: var(--purple);
+  color: var(--blue);
   font-weight: 500;
   font-size: 25px;
 }
@@ -1081,8 +1082,8 @@ main {
 .contact-section {
   position: relative;
   overflow: hidden;
-  background: var(--soft);
-  color: var(--ink);
+  background: var(--blue);
+  color: #fff;
 }
 
 .contact-inner {
@@ -1098,31 +1099,31 @@ main {
 
 .contact-inner .eyebrow {
   margin-bottom: 17px;
-  color: var(--muted);
+  color: rgba(255, 255, 255, 0.78);
 }
 
 .contact-inner h2 {
   position: relative;
   z-index: 1;
-  color: var(--ink);
+  color: #fff;
   font-size: clamp(38px, 5vw, 57px);
 }
 
 .contact-inner > p:not(.eyebrow) {
   margin: 15px 0 22px;
-  color: var(--muted);
+  color: rgba(255, 255, 255, 0.82);
   font-size: 12px;
 }
 
 .button-light {
   position: relative;
   z-index: 1;
-  background: var(--lime);
+  background: var(--yellow);
   color: var(--ink);
 }
 
 .button-light:hover {
-  background: white;
+  background: #fff;
 }
 
 .contact-actions {
@@ -1147,21 +1148,21 @@ main {
 }
 
 .contact-button-email {
-  border: 1px solid var(--line);
+  border: 1px solid rgba(255, 255, 255, 0.58);
   background: transparent;
-  color: var(--ink);
+  color: #fff;
 }
 
 .contact-button-email:hover {
-  background: var(--ink);
-  color: white;
+  background: var(--yellow);
+  color: var(--ink);
 }
 
 .contact-decoration {
   position: absolute;
   right: 4%;
   bottom: -96px;
-  color: rgba(105, 81, 163, 0.08);
+  color: rgba(246, 178, 27, 0.14);
   font-family: var(--serif);
   font-size: 320px;
   line-height: 1;
@@ -1662,7 +1663,7 @@ main {
   overflow: hidden;
   margin: 0;
   padding: 72px 24px;
-  background: #282520;
+  background: var(--ink);
 }
 
 .hero::after {
@@ -1671,9 +1672,9 @@ main {
   z-index: -1;
   background: linear-gradient(
     90deg,
-    rgba(18, 19, 17, 0.62),
-    rgba(18, 19, 17, 0.37) 50%,
-    rgba(18, 19, 17, 0.58)
+    rgba(16, 42, 130, 0.62),
+    rgba(16, 42, 130, 0.38) 50%,
+    rgba(43, 45, 51, 0.62)
   );
   content: '';
 }
@@ -1705,7 +1706,7 @@ main {
 }
 
 .hero .eyebrow-dot {
-  background: var(--lime);
+  background: var(--yellow);
 }
 
 .hero h1 {
@@ -1717,7 +1718,7 @@ main {
 }
 
 .hero h1 .hero-title-accent {
-  color: var(--lime);
+  color: var(--yellow);
 }
 
 .hero-description {
@@ -1733,12 +1734,12 @@ main {
 }
 
 .hero .button-dark {
-  background: var(--lime);
+  background: var(--yellow);
   color: var(--ink);
 }
 
 .hero .button-dark:hover {
-  background: white;
+  background: #fff;
 }
 
 .hero .text-link {
@@ -1757,7 +1758,7 @@ main {
   }
 
   .hero::after {
-    background: rgba(18, 19, 17, 0.52);
+    background: rgba(16, 42, 130, 0.58);
   }
 
   .hero .eyebrow {

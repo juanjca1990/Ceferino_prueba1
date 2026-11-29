@@ -166,8 +166,48 @@ function SplitText({ text, className = '' }) {
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [selectedPhoto, setSelectedPhoto] = useState(null)
+  const fleetGalleryRef = useRef(null)
+  const onboardGalleryRef = useRef(null)
+  const photoTriggerRef = useRef(null)
+  const photoViewerCloseRef = useRef(null)
 
   const closeMenu = () => setMenuOpen(false)
+
+  useEffect(() => {
+    if (!selectedPhoto) return undefined
+
+    const previousOverflow = document.body.style.overflow
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') setSelectedPhoto(null)
+    }
+
+    document.body.style.overflow = 'hidden'
+    document.addEventListener('keydown', handleKeyDown)
+    photoViewerCloseRef.current?.focus()
+
+    return () => {
+      document.body.style.overflow = previousOverflow
+      document.removeEventListener('keydown', handleKeyDown)
+      if (photoTriggerRef.current?.isConnected) photoTriggerRef.current.focus()
+    }
+  }, [selectedPhoto])
+
+  const scrollGallery = (galleryRef, direction) => {
+    const gallery = galleryRef.current
+    if (!gallery) return
+
+    const firstPhoto = gallery.querySelector('.fleet-photo')
+    const gap = Number.parseFloat(getComputedStyle(gallery).gap) || 0
+    const distance = firstPhoto
+      ? firstPhoto.getBoundingClientRect().width + gap
+      : gallery.clientWidth
+
+    gallery.scrollBy({
+      left: distance * direction,
+      behavior: 'smooth',
+    })
+  }
 
   return (
     <main>
@@ -222,7 +262,7 @@ function App() {
             Transportes Ceferino
           </p>
           <h1 className="split-heading">
-            <SplitText text="La calidad se construye" />
+            <SplitText text="Un verdadero aliado cuando se trata de viajar." />
             <br />
           </h1>
           <p className="hero-description">
@@ -244,17 +284,66 @@ function App() {
           </h2>
         </div>
 
-        <div className="fleet-gallery">
-          {doubleDeckPhotos.map((photo) => (
-            <figure className="fleet-photo" key={photo.image}>
-              <img
-                src={photo.image}
-                alt={photo.alt}
-                loading="lazy"
-              />
-            </figure>
-          ))}
+        <div className="fleet-gallery-wrap">
+          <button
+            aria-label="Ver unidad anterior"
+            className="fleet-gallery-arrow fleet-gallery-arrow-prev"
+            onClick={() => scrollGallery(fleetGalleryRef, -1)}
+            type="button"
+          >
+            <ArrowIcon />
+          </button>
+          <div className="fleet-gallery" ref={fleetGalleryRef}>
+            {doubleDeckPhotos.map((photo) => (
+              <figure className="fleet-photo" key={photo.image}>
+                <button
+                  aria-label={`Ampliar imagen: ${photo.alt}`}
+                  className="fleet-photo-button"
+                  onClick={(event) => {
+                    photoTriggerRef.current = event.currentTarget
+                    setSelectedPhoto(photo)
+                  }}
+                  type="button"
+                >
+                  <img src={photo.image} alt={photo.alt} loading="lazy" />
+                </button>
+              </figure>
+            ))}
+          </div>
+          <button
+            aria-label="Ver unidad siguiente"
+            className="fleet-gallery-arrow fleet-gallery-arrow-next"
+            onClick={() => scrollGallery(fleetGalleryRef, 1)}
+            type="button"
+          >
+            <ArrowIcon />
+          </button>
         </div>
+        {selectedPhoto && (
+          <div
+            aria-label="Vista ampliada de la imagen"
+            aria-modal="true"
+            className="fleet-lightbox"
+            onClick={() => setSelectedPhoto(null)}
+            role="dialog"
+          >
+            <button
+              aria-label="Cerrar imagen ampliada"
+              className="fleet-lightbox-close"
+              onClick={() => setSelectedPhoto(null)}
+              ref={photoViewerCloseRef}
+              type="button"
+            >
+              ×
+            </button>
+            <div
+              className="fleet-lightbox-content"
+              onClick={(event) => event.stopPropagation()}
+            >
+              <img src={selectedPhoto.image} alt={selectedPhoto.alt} />
+            </div>
+          </div>
+        )}
         <div className="fleet-range">
           <img
             src={fleetRangeImage}
@@ -326,15 +415,50 @@ function App() {
             <SplitText text="Detalles que acompañan y hacen más agradable cada viaje." />
           </p>
         </div>
-        <div className="onboard-services-grid">
-          {onboardServices.map((service) => (
-            <article className="onboard-service-card" key={service.title}>
-              <img src={service.image} alt={service.alt} loading="lazy" />
-              <h3>
-                <SplitText text={service.title} />
-              </h3>
-            </article>
-          ))}
+        <div className="fleet-gallery-wrap">
+          <button
+            aria-label="Ver servicio anterior"
+            className="fleet-gallery-arrow fleet-gallery-arrow-prev"
+            onClick={() => scrollGallery(onboardGalleryRef, -1)}
+            type="button"
+          >
+            <ArrowIcon />
+          </button>
+          <div className="fleet-gallery" ref={onboardGalleryRef}>
+            {onboardServices.map((service) => (
+              <article
+                className="fleet-photo onboard-service-card"
+                key={service.title}
+              >
+                <button
+                  aria-label={`Ampliar imagen: ${service.alt}`}
+                  className="fleet-photo-button"
+                  onClick={(event) => {
+                    photoTriggerRef.current = event.currentTarget
+                    setSelectedPhoto(service)
+                  }}
+                  type="button"
+                >
+                  <img
+                    src={service.image}
+                    alt={service.alt}
+                    loading="lazy"
+                  />
+                </button>
+                <h3>
+                  <SplitText text={service.title} />
+                </h3>
+              </article>
+            ))}
+          </div>
+          <button
+            aria-label="Ver servicio siguiente"
+            className="fleet-gallery-arrow fleet-gallery-arrow-next"
+            onClick={() => scrollGallery(onboardGalleryRef, 1)}
+            type="button"
+          >
+            <ArrowIcon />
+          </button>
         </div>
       </section>
 

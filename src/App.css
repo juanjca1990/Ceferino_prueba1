@@ -520,35 +520,122 @@ main {
   line-height: 1.02;
 }
 
+.fleet-gallery-wrap {
+  position: relative;
+}
+
 .fleet-gallery {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  overflow: hidden;
+  padding: 0 0 8px;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.fleet-gallery::-webkit-scrollbar {
+  display: none;
+}
+
+.fleet-gallery-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 3;
+  width: 48px;
+  height: 48px;
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr 1.05fr 0.95fr;
-  align-items: start;
-  gap: 20px;
+  place-items: center;
+  margin-top: -24px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(15, 17, 18, 0.18);
+}
+
+.fleet-gallery-arrow-prev {
+  left: -24px;
+  transform: rotate(180deg);
+}
+
+.fleet-gallery-arrow-next {
+  right: -24px;
 }
 
 .fleet-photo {
+  flex: 0 0 100%;
   min-width: 0;
   margin: 0;
+  scroll-snap-align: start;
 }
 
-.fleet-photo:nth-child(1) {
-  margin-top: 34px;
+.fleet-photo-button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: #e9e8e6;
+  cursor: zoom-in;
 }
 
-.fleet-photo:nth-child(2) {
-  margin-top: 126px;
-}
-
-.fleet-photo:nth-child(4) {
-  margin-top: 72px;
+.fleet-photo-button:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 4px;
 }
 
 .fleet-photo img {
   width: 100%;
-  aspect-ratio: 2 / 3;
+  height: clamp(280px, 55vw, 680px);
+  max-height: 70vh;
   display: block;
-  object-fit: cover;
+  object-fit: contain;
+}
+
+.fleet-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(232, 232, 232, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.fleet-lightbox-content {
+  display: grid;
+  max-width: min(1100px, 100%);
+  max-height: 100%;
+  place-items: center;
+}
+
+.fleet-lightbox-content img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100vh - 48px);
+  object-fit: contain;
+  box-shadow: 0 24px 80px rgba(15, 17, 18, 0.24);
+}
+
+.fleet-lightbox-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(15, 17, 18, 0.18);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 30px;
+  line-height: 1;
 }
 
 .fleet-range {
@@ -702,18 +789,14 @@ main {
   padding-block: 100px;
 }
 
-.onboard-services-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px;
-}
-
 .onboard-service-card {
   min-width: 0;
 }
 
 .onboard-service-card img {
   width: 100%;
+  height: auto;
+  max-height: none;
   aspect-ratio: 4 / 3;
   display: block;
   object-fit: cover;
@@ -1151,24 +1234,6 @@ main {
     gap: 32px;
   }
 
-  .fleet-gallery {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
-  }
-
-  .fleet-photo:nth-child(1),
-  .fleet-photo:nth-child(3) {
-    margin-top: 0;
-  }
-
-  .fleet-photo:nth-child(2) {
-    margin-top: 76px;
-  }
-
-  .fleet-photo:nth-child(4) {
-    margin-top: 38px;
-  }
-
   .fleet-range {
     min-height: clamp(500px, 70vw, 550px);
   }
@@ -1187,9 +1252,6 @@ main {
     gap: 32px;
   }
 
-  .onboard-services-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 @media (max-width: 680px) {
@@ -1384,21 +1446,27 @@ main {
   }
 
   .fleet-gallery {
+    flex-direction: column;
     gap: 12px;
+    overflow: visible;
+    padding: 0;
+    scroll-snap-type: none;
   }
 
-  .fleet-photo:nth-child(2) {
-    margin-top: 48px;
+  .fleet-gallery-arrow {
+    display: none;
   }
 
-  .fleet-photo:nth-child(4) {
-    margin-top: 24px;
+  .fleet-photo {
+    flex: none;
+    width: 100%;
   }
 
   .fleet-range {
     margin-top: 48px;
     min-height: 380px;
     padding: 28px;
+    align-items: flex-start;
   }
 
   .fleet-range img {
@@ -1406,8 +1474,9 @@ main {
   }
 
   .fleet-range-copy {
-    font-size: clamp(36px, 10vw, 50px);
-    letter-spacing: -1.8px;
+    top: 0;
+    font-size: clamp(24px, 7vw, 34px);
+    letter-spacing: -1px;
   }
 
   .comfort-section {
@@ -1416,10 +1485,6 @@ main {
 
   .onboard-services {
     padding-block: 72px;
-  }
-
-  .onboard-services-grid {
-    gap: 18px 14px;
   }
 
   .onboard-service-card h3 {

@@ -18,8 +18,8 @@
   --yellow: #f6b21b;
   --sans: 'DM Sans', 'Segoe UI', sans-serif;
   --serif: 'Playfair Display', Georgia, serif;
-  --title: 'Termina', 'DM Sans', 'Segoe UI', sans-serif;
-  --subtitle: 'Proxima Nova', 'DM Sans', 'Segoe UI', sans-serif;
+  --title: 'Terminal', none;
+  --subtitle: 'Proxima Nova', none;
 }
 
 * {

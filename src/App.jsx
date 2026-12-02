@@ -13,7 +13,7 @@ import onboardService2 from '../imagenes/servicio2.png'
 import onboardService3 from '../imagenes/servicio3.jpeg'
 import onboardService4 from '../imagenes/servicio4.jpeg'
 import confidenceImage from '../imagenes/confianza.jpeg'
-import ceferinoLogo from '../imagenes/logo_cefe1.jpeg'
+import ceferinoLogo from '../imagenes/logo_cefe1.png'
 import './App.css'
 
 const currentYear = new Date().getFullYear()
@@ -214,7 +214,6 @@ function App() {
       <header className="site-header">
         <a className="wordmark" href="#inicio" onClick={closeMenu}>
           <img className="wordmark-logo" src={ceferinoLogo} alt="" />
-          ceferino
         </a>
 
         <button
@@ -350,7 +349,7 @@ function App() {
             alt="Minibús y ómnibus de Ceferino estacionados juntos"
             loading="lazy"
           />
-          <p className="fleet-range-copy">
+          <p className="fleet-range-copy fuente-terminal">
             <SplitText text="Unidades para cada grupo elegí, la opción ideal según la cantidad de pasajeros." />
           </p>
         </div>
@@ -379,13 +378,13 @@ function App() {
             <h2 className="comfort-title" id="comfort-title">
               <SplitText text="Confort en cada recorrido" />
             </h2>
-            <p className="comfort-description">
+            <p className="comfort-description fuente-nova">
               <SplitText text="Cada detalle tiene un propósito. Porque el confort también forma parte del viaje." />
             </p>
           </div>
         </div>
         <div className="comfort-accessibility section-wrap">
-          <p className="comfort-accessibility-copy">
+          <p className="comfort-accessibility-copy ">
             <SplitText text="Asientos confortables y espaciosos, incluyendo un sector especial para personas con movilidad reducida" />
           </p>
           <figure className="comfort-accessibility-image">
@@ -411,7 +410,7 @@ function App() {
               <SplitText text="Servicios a bordo" />
             </h2>
           </div>
-          <p className="section-intro">
+          <p className="section-intro fuente-nova">
             <SplitText text="Detalles que acompañan y hacen más agradable cada viaje." />
           </p>
         </div>
@@ -475,7 +474,7 @@ function App() {
             loading="lazy"
           />
           <div className="confidence-copy">
-            <p className="eyebrow">La experiencia de viajar con Ceferino</p>
+            <p className="eyebrow fuente-nova">La experiencia de viajar con Ceferino</p>
             <h2 className="confidence-title" id="confidence-title">
               <SplitText text="La confianza de quienes nos eligen. La confianza que construimos viaje a viaje." />
             </h2>
@@ -491,8 +490,8 @@ function App() {
         <div className="about-copy">
           <p className="eyebrow">Nuestra historia</p>
           <h2><SplitText text="Nosotros" /></h2>
-          <p>
-            <SplitText text="Desde 1989, en Ceferino construimos mucho más que una empresa de transporte: construimos una historia de esfuerzo, compromiso y pasión por conectar personas y comunidades." />
+          <p >
+            <SplitText text ="Desde 1989, en Ceferino construimos mucho más que una empresa de transporte: construimos una historia de esfuerzo, compromiso y pasión por conectar personas y comunidades." />
           </p>
           <p>
             <SplitText text="Nacimos en Trelew con un sueño y, a lo largo de más de 35 años, crecimos acompañando el desarrollo de nuestra región, recorriendo nuevos caminos y asumiendo cada desafío con la misma responsabilidad de nuestros comienzos." />
@@ -536,7 +535,6 @@ function App() {
       <footer className="site-footer section-wrap">
         <a className="wordmark" href="#inicio">
           <img className="wordmark-logo" src={ceferinoLogo} alt="" />
-          ceferino
         </a>
         <p>Viaja con nosotros.</p>
         <span>© {currentYear} Transportes Ceferino</span>

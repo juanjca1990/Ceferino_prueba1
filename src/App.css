@@ -51,6 +51,21 @@ main {
   object-fit: contain;
 }
 
+.fuente-terminal{
+    font-family: var(--title);
+}
+
+.fuente-nova{
+    font-family: var(--subtitle);
+}
+
+.site-header .wordmark-logo,
+.site-footer .wordmark-logo {
+  width: 210px;
+  height: 58px;
+  object-fit: cover;
+}
+
 .navigation {
   display: flex;
   align-items: center;
@@ -197,6 +212,7 @@ main {
   color: var(--muted);
   font-size: 15px;
   line-height: 1.8;
+  font-family: var(--subtitle);
 }
 
 .hero-actions {
@@ -680,7 +696,7 @@ main {
   z-index: 1;
   margin: 0;
   color: #fff;
-  font-family: var(--title);
+  font-family: var(--subtitle);
   font-size: clamp(38px, 6vw, 50px);
   letter-spacing: -2.5px;
   line-height: 1.04;
@@ -1056,6 +1072,7 @@ main {
 
 .about-copy h2 {
   max-width: 430px;
+  font-family: var(--subtitle);
 }
 
 .about-copy > p:not(.eyebrow) {
@@ -1069,7 +1086,7 @@ main {
 .about-copy .about-signature {
   margin-top: 28px;
   color: var(--ink);
-  font-family: var(--title);
+  font-family: var(--subtitle);
   font-size: clamp(20px, 2.4vw, 27px);
   line-height: 1.4;
 }
@@ -1192,7 +1209,7 @@ main {
 .site-footer > p,
 .site-footer > span {
   color: var(--muted);
-  font-size: 9px;
+  font-size: 11px;
 }
 
 @media (min-width: 1450px) {
@@ -1268,6 +1285,12 @@ main {
 
   .wordmark {
     font-size: 19px;
+  }
+
+  .site-header .wordmark-logo,
+  .site-footer .wordmark-logo {
+    width: 165px;
+    height: 48px;
   }
 
   .menu-toggle {
@@ -1704,6 +1727,7 @@ main {
   justify-content: center;
   margin-bottom: 22px;
   color: rgba(255, 255, 255, 0.85);
+  font-size: 15px;
 }
 
 .hero .eyebrow-dot {
@@ -1727,6 +1751,7 @@ main {
   margin-top: 21px;
   color: rgba(255, 255, 255, 0.88);
   font-size: 15px;
+  /* font-family: Terminal, monospace */
 }
 
 .hero-actions {

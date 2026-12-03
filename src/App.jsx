@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import emailjs from '@emailjs/browser'
 import colectivoImage from '../imagenes/imagen_principal.jpeg'
 import doubleDeckUnit1 from '../imagenes/doble_piso1.jpeg'
 import doubleDeckUnit2 from '../imagenes/doble_piso2.jpeg'
@@ -17,6 +18,21 @@ import ceferinoLogo from '../imagenes/logo_cefe1.png'
 import './App.css'
 
 const currentYear = new Date().getFullYear()
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
+const OTP_LIFETIME_MS = 5 * 60 * 1000
+const MAX_OTP_ATTEMPTS = 3
+
+function generateOtp() {
+  const range = 900000
+  const maxValue = Math.floor(0x100000000 / range) * range
+  const randomValue = new Uint32Array(1)
+
+  do {
+    window.crypto.getRandomValues(randomValue)
+  } while (randomValue[0] >= maxValue)
+
+  return String(100000 + (randomValue[0] % range))
+}
 
 const doubleDeckPhotos = [
   {
@@ -95,24 +111,6 @@ function WhatsAppIcon() {
   )
 }
 
-function MailIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      className="contact-icon"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.7"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <rect x="3" y="5" width="18" height="14" rx="2" />
-      <path d="m4 7 8 6 8-6" />
-    </svg>
-  )
-}
-
 function SplitText({ text, className = '' }) {
   const textRef = useRef(null)
   const [isVisible, setIsVisible] = useState(false)
@@ -167,12 +165,40 @@ function SplitText({ text, className = '' }) {
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [selectedPhoto, setSelectedPhoto] = useState(null)
+  const [contactForm, setContactForm] = useState({
+    name: '',
+    email: '',
+    message: '',
+  })
+  const [contactStep, setContactStep] = useState('form')
+  const [otp, setOtp] = useState('')
+  const [otpCode, setOtpCode] = useState(null)
+  const [otpExpiresAt, setOtpExpiresAt] = useState(null)
+  const [otpAttempts, setOtpAttempts] = useState(0)
+  const [secondsLeft, setSecondsLeft] = useState(0)
+  const [isSending, setIsSending] = useState(false)
+  const [contactStatus, setContactStatus] = useState({
+    type: '',
+    message: '',
+  })
   const fleetGalleryRef = useRef(null)
   const onboardGalleryRef = useRef(null)
   const photoTriggerRef = useRef(null)
   const photoViewerCloseRef = useRef(null)
 
   const closeMenu = () => setMenuOpen(false)
+
+  useEffect(() => {
+    if (contactStep !== 'otp' || !otpExpiresAt) return undefined
+
+    const updateCountdown = () => {
+      setSecondsLeft(Math.max(0, Math.ceil((otpExpiresAt - Date.now()) / 1000)))
+    }
+
+    updateCountdown()
+    const intervalId = window.setInterval(updateCountdown, 1000)
+    return () => window.clearInterval(intervalId)
+  }, [contactStep, otpExpiresAt])
 
   useEffect(() => {
     if (!selectedPhoto) return undefined
@@ -207,6 +233,185 @@ function App() {
       left: distance * direction,
       behavior: 'smooth',
     })
+  }
+
+  const handleContactFieldChange = (event) => {
+    const { name, value } = event.target
+    setContactForm((current) => ({ ...current, [name]: value }))
+    setContactStatus({ type: '', message: '' })
+  }
+
+  const getEmailJsConfig = () => {
+    const config = {
+      serviceId: import.meta.env.VITE_EMAILJS_SERVICE_ID,
+      otpTemplateId: import.meta.env.VITE_EMAILJS_OTP_TEMPLATE_ID,
+      contactTemplateId: import.meta.env.VITE_EMAILJS_CONTACT_TEMPLATE_ID,
+      publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
+    }
+
+    return Object.values(config).every(Boolean) ? config : null
+  }
+
+  const handleRequestOtp = async (event) => {
+    event.preventDefault()
+    setContactStatus({ type: '', message: '' })
+
+    const name = contactForm.name.trim()
+    const email = contactForm.email.trim()
+    const message = contactForm.message.trim()
+
+    if (!name || !email || !message) {
+      setContactStatus({
+        type: 'error',
+        message: 'Completá tu nombre, email y mensaje.',
+      })
+      return
+    }
+
+    if (!EMAIL_PATTERN.test(email) || email.length > 254) {
+      setContactStatus({
+        type: 'error',
+        message: 'Ingresá una dirección de email válida.',
+      })
+      return
+    }
+
+    const config = getEmailJsConfig()
+    if (!config) {
+      setContactStatus({
+        type: 'error',
+        message: 'El formulario no está configurado. Intentá nuevamente más tarde.',
+      })
+      return
+    }
+
+    setIsSending(true)
+    try {
+      const code = generateOtp()
+      await emailjs.send(
+        config.serviceId,
+        config.otpTemplateId,
+        {
+          to_email: email,
+          to_name: name,
+          otp_code: code,
+          expires_in_minutes: '5',
+        },
+        config.publicKey,
+      )
+
+      setOtpCode(code)
+      setOtpExpiresAt(Date.now() + OTP_LIFETIME_MS)
+      setOtpAttempts(0)
+      setOtp('')
+      setContactStep('otp')
+      setContactStatus({
+        type: 'success',
+        message: `Enviamos un código de verificación a ${email}.`,
+      })
+    } catch (error) {
+      console.error('No se pudo enviar el código de verificación:', error)
+      setContactStatus({
+        type: 'error',
+        message: 'No pudimos enviar el código. Revisá tu email e intentá nuevamente.',
+      })
+    } finally {
+      setIsSending(false)
+    }
+  }
+
+  const handleVerifyOtp = async (event) => {
+    event.preventDefault()
+    setContactStatus({ type: '', message: '' })
+
+    if (!otpCode || !otpExpiresAt || Date.now() >= otpExpiresAt) {
+      setOtpCode(null)
+      setContactStatus({
+        type: 'error',
+        message: 'El código venció. Volvé al formulario para solicitar uno nuevo.',
+      })
+      return
+    }
+
+    if (otpAttempts >= MAX_OTP_ATTEMPTS) {
+      setContactStatus({
+        type: 'error',
+        message: 'Se agotaron los intentos. Volvé al formulario para solicitar otro código.',
+      })
+      return
+    }
+
+    if (!/^\d{6}$/.test(otp)) {
+      setContactStatus({
+        type: 'error',
+        message: 'Ingresá el código de 6 dígitos.',
+      })
+      return
+    }
+
+    if (otp !== otpCode) {
+      const failedAttempts = otpAttempts + 1
+      setOtpAttempts(failedAttempts)
+      if (failedAttempts >= MAX_OTP_ATTEMPTS) setOtpCode(null)
+      setContactStatus({
+        type: 'error',
+        message:
+          failedAttempts >= MAX_OTP_ATTEMPTS
+            ? 'Se agotaron los intentos. Volvé al formulario para solicitar otro código.'
+            : `El código no coincide. Te quedan ${MAX_OTP_ATTEMPTS - failedAttempts} intentos.`,
+      })
+      return
+    }
+
+    const config = getEmailJsConfig()
+    if (!config) {
+      setContactStatus({
+        type: 'error',
+        message: 'El formulario no está configurado. Intentá nuevamente más tarde.',
+      })
+      return
+    }
+
+    setIsSending(true)
+    try {
+      await emailjs.send(
+        config.serviceId,
+        config.contactTemplateId,
+        {
+          to_email: 'juancruzalvarez1990@gmail.com',
+          from_name: contactForm.name.trim(),
+          from_email: contactForm.email.trim(),
+          reply_to: contactForm.email.trim(),
+          message: contactForm.message.trim(),
+        },
+        config.publicKey,
+      )
+
+      setOtpCode(null)
+      setContactStep('done')
+      setContactStatus({
+        type: 'success',
+        message: '¡Gracias! Tu consulta fue enviada correctamente.',
+      })
+    } catch (error) {
+      console.error('No se pudo enviar la consulta de contacto:', error)
+      setContactStatus({
+        type: 'error',
+        message: 'No pudimos enviar tu consulta. Intentá nuevamente.',
+      })
+    } finally {
+      setIsSending(false)
+    }
+  }
+
+  const handleEditContact = () => {
+    setContactStep('form')
+    setOtp('')
+    setOtpCode(null)
+    setOtpExpiresAt(null)
+    setOtpAttempts(0)
+    setSecondsLeft(0)
+    setContactStatus({ type: '', message: '' })
   }
 
   return (
@@ -524,13 +729,114 @@ function App() {
             >
               <WhatsAppIcon /> WhatsApp
             </a>
-            <a
-              className="button contact-button contact-button-email"
-              href="mailto:juancruzalvarez1990@gmail.com"
-            >
-              <MailIcon /> Email
-            </a>
           </div>
+          {contactStep === 'form' && (
+            <form className="contact-form" onSubmit={handleRequestOtp} noValidate>
+              <div className="contact-fields">
+                <label className="contact-field">
+                  <span>Nombre</span>
+                  <input
+                    autoComplete="name"
+                    maxLength={100}
+                    name="name"
+                    onChange={handleContactFieldChange}
+                    required
+                    value={contactForm.name}
+                  />
+                </label>
+                <label className="contact-field">
+                  <span>Email</span>
+                  <input
+                    autoComplete="email"
+                    maxLength={254}
+                    name="email"
+                    onChange={handleContactFieldChange}
+                    required
+                    type="email"
+                    value={contactForm.email}
+                  />
+                </label>
+                <label className="contact-field contact-field-full">
+                  <span>Mensaje</span>
+                  <textarea
+                    maxLength={2000}
+                    name="message"
+                    onChange={handleContactFieldChange}
+                    required
+                    rows={4}
+                    value={contactForm.message}
+                  />
+                </label>
+              </div>
+              <button
+                className="button button-light contact-button"
+                disabled={isSending}
+                type="submit"
+              >
+                {isSending ? 'Enviando código…' : 'Enviar código de verificación'}
+              </button>
+            </form>
+          )}
+          {contactStep === 'otp' && (
+            <form className="contact-form" onSubmit={handleVerifyOtp} noValidate>
+              <p className="contact-step-copy">
+                Ingresá el código que enviamos a {contactForm.email.trim()}.
+              </p>
+              <label className="contact-field">
+                <span>Código de 6 dígitos</span>
+                <input
+                  autoComplete="one-time-code"
+                  autoFocus
+                  inputMode="numeric"
+                  maxLength={6}
+                  name="otp"
+                  onChange={(event) => {
+                    setOtp(event.target.value.replace(/\D/g, '').slice(0, 6))
+                    setContactStatus({ type: '', message: '' })
+                  }}
+                  pattern="\d{6}"
+                  required
+                  value={otp}
+                />
+              </label>
+              <p className="contact-otp-timer" aria-live="polite">
+                {secondsLeft > 0
+                  ? `El código vence en ${Math.floor(secondsLeft / 60)}:${String(secondsLeft % 60).padStart(2, '0')}.`
+                  : 'El código venció.'}
+                {' '}Intentos: {Math.max(0, MAX_OTP_ATTEMPTS - otpAttempts)} de {MAX_OTP_ATTEMPTS}.
+              </p>
+              <div className="contact-form-actions">
+                <button
+                  className="button button-light contact-button"
+                  disabled={isSending || secondsLeft === 0 || otpAttempts >= MAX_OTP_ATTEMPTS}
+                  type="submit"
+                >
+                  {isSending ? 'Enviando consulta…' : 'Verificar y enviar consulta'}
+                </button>
+                <button
+                  className="contact-back-button"
+                  disabled={isSending}
+                  onClick={handleEditContact}
+                  type="button"
+                >
+                  Volver al formulario
+                </button>
+              </div>
+            </form>
+          )}
+          {contactStep === 'done' && (
+            <div className="contact-form contact-complete">
+              <p>Recibimos tu consulta. Nos pondremos en contacto con vos.</p>
+            </div>
+          )}
+          {contactStatus.message && (
+            <p
+              className={`contact-status contact-status-${contactStatus.type}`}
+              role={contactStatus.type === 'error' ? 'alert' : 'status'}
+            >
+              {contactStatus.message}
+            </p>
+          )}
           <span className="contact-decoration" aria-hidden="true">c.</span>
         </div>
       </section>

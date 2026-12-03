@@ -40,7 +40,7 @@ const doubleDeckPhotos = [
 const onboardServices = [
   {
     image: onboardService1,
-    title: 'Conexión a bordo',
+    title: 'Conexion a bordo',
     alt: 'Pasajera usando una computadora portátil en su asiento',
   },
   {
@@ -261,7 +261,7 @@ function App() {
             Transportes Ceferino
           </p>
           <h1 className="split-heading">
-            <SplitText text="Un verdadero aliado cuando se trata de viajar." />
+            <SplitText text="UN VERDADERO ALIADO CUANDO SE TRATA DE VIAJAR." />
             <br />
           </h1>
           <p className="hero-description">
@@ -279,7 +279,7 @@ function App() {
         <div className="fleet-heading">
           <p className="eyebrow">Nuestra flota</p>
           <h2 className="fleet-title">
-            <SplitText text="Servicio doble piso, unidades pensadas para viajar mejor" />
+            <SplitText text="SERVICIO DOBLE PISO, UNIDADES PENSADAS PARA VIAJAR MEJOR" />
           </h2>
         </div>
 
@@ -349,8 +349,8 @@ function App() {
             alt="Minibús y ómnibus de Ceferino estacionados juntos"
             loading="lazy"
           />
-          <p className="fleet-range-copy fuente-terminal">
-            <SplitText text="Unidades para cada grupo elegí, la opción ideal según la cantidad de pasajeros." />
+          <p className="fleet-range-copy">
+            <SplitText text="UNIDADES PARA CADA GRUPO,ELEGI LA OPCION IDEAL SEGUN LA CANTIDAD DE PASAJEROS." />
           </p>
         </div>
       </section>
@@ -376,9 +376,9 @@ function App() {
           <div className="comfort-copy">
             <p className="eyebrow">Pensado para tu viaje</p>
             <h2 className="comfort-title" id="comfort-title">
-              <SplitText text="Confort en cada recorrido" />
+              <SplitText text="CONFORT EN CADA RECORRIDO" />
             </h2>
-            <p className="comfort-description fuente-nova">
+            <p className="comfort-description">
               <SplitText text="Cada detalle tiene un propósito. Porque el confort también forma parte del viaje." />
             </p>
           </div>
@@ -406,11 +406,14 @@ function App() {
         <div className="section-heading">
           <div>
             <p className="eyebrow">Una experiencia más completa</p>
-            <h2 id="onboard-services-title">
-              <SplitText text="Servicios a bordo" />
+            <h2
+              className="onboard-services-title"
+              id="onboard-services-title"
+            >
+              <SplitText text="SERVICIOS A BORDO" />
             </h2>
           </div>
-          <p className="section-intro fuente-nova">
+          <p className="section-intro">
             <SplitText text="Detalles que acompañan y hacen más agradable cada viaje." />
           </p>
         </div>
@@ -476,7 +479,7 @@ function App() {
           <div className="confidence-copy">
             <p className="eyebrow fuente-nova">La experiencia de viajar con Ceferino</p>
             <h2 className="confidence-title" id="confidence-title">
-              <SplitText text="La confianza de quienes nos eligen. La confianza que construimos viaje a viaje." />
+              <SplitText text="LA CONFIANZA DE QUIENES NOS ELIGEN. LA CONFIANZA QUE CONSTRUIMOS VIAJE A VIAJE." />
             </h2>
           </div>
         </div>
@@ -490,13 +493,13 @@ function App() {
         <div className="about-copy">
           <p className="eyebrow">Nuestra historia</p>
           <h2><SplitText text="Nosotros" /></h2>
-          <p >
+          <p className="nosotros-description">
             <SplitText text ="Desde 1989, en Ceferino construimos mucho más que una empresa de transporte: construimos una historia de esfuerzo, compromiso y pasión por conectar personas y comunidades." />
           </p>
-          <p>
+          <p className="nosotros-description">
             <SplitText text="Nacimos en Trelew con un sueño y, a lo largo de más de 35 años, crecimos acompañando el desarrollo de nuestra región, recorriendo nuevos caminos y asumiendo cada desafío con la misma responsabilidad de nuestros comienzos." />
           </p>
-          <p>
+          <p className="nosotros-description">
             <SplitText text="Hoy contamos con una flota moderna de más de 20 unidades, tecnología de vanguardia y servicios adaptados a las necesidades de nuestros pasajeros. Pero, por encima de todo, seguimos manteniendo aquello que nos identifica desde el primer día: el trabajo en equipo, la cercanía y el compromiso con nuestra gente." />
           </p>
           <p className="about-signature">
@@ -508,7 +511,7 @@ function App() {
       <section className="contact-section" id="contacto">
         <div className="contact-inner section-wrap">
           <p className="eyebrow">Estamos para ayudarte</p>
-          <h2><SplitText text="Tu próximo viaje, planealo con nosotros." /></h2>
+          <h3><SplitText text="TU PROXIMO VIAJE, PLANEALO CON NOSOTROS." /></h3>
           <p>
             <SplitText text="Escribinos para organizar tu próximo recorrido." />
           </p>

@@ -1,5 +1,21 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap');
 
+@font-face {
+  font-family: 'Termina';
+  src: url('/fonts/TerminaTest-Black.otf') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Proxima Nova';
+  src: url('/fonts/ProximaNova-Regular.otf') format('opentype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 :root {
   font-family: 'Proxima Nova', 'DM Sans', 'Segoe UI', sans-serif;
   color: #2b2d33;
@@ -18,8 +34,9 @@
   --yellow: #f6b21b;
   --sans: 'DM Sans', 'Segoe UI', sans-serif;
   --serif: 'Playfair Display', Georgia, serif;
-  --title: 'Terminal', none;
-  --subtitle: 'Proxima Nova', none;
+  --title: 'Termina', monospace;
+  --subtitle: 'Proxima Nova', monospace;
+  /* font-family: 'Terminal', monospace; */
 }
 
 * {

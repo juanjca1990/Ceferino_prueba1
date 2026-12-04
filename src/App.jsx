@@ -1,18 +1,23 @@
 import { useEffect, useRef, useState } from 'react'
 import emailjs from '@emailjs/browser'
 import colectivoImage from '../imagenes/imagen_principal.jpeg'
-import doubleDeckUnit1 from '../imagenes/doble_piso1.jpeg'
-import doubleDeckUnit2 from '../imagenes/doble_piso2.jpeg'
-import doubleDeckUnit3 from '../imagenes/doble_piso3.jpeg'
-import doubleDeckUnit4 from '../imagenes/doble_piso4.jpeg'
+import unit1Image from '../imagenes/unidades/unidad1.jpg'
+import unit2Image from '../imagenes/unidades/unidad2.jpg'
+import unit3Image from '../imagenes/unidades/unidad3.jpg'
+import unit4Image from '../imagenes/unidades/unidad4.jpg'
+import unit5Image from '../imagenes/unidades/unidad5.jpeg'
+import comfort1Image from '../imagenes/confort/butacas1.jpg'
+import comfort2Image from '../imagenes/confort/butacas2.jpg'
+import comfort3Image from '../imagenes/confort/butacas3.jpg'
+import comfort4Image from '../imagenes/confort/butacas4.jpg'
+import comfort5Image from '../imagenes/confort/butacas5.jpg'
+import comfort6Image from '../imagenes/confort/butacas6.jpg'
 import fleetRangeImage from '../imagenes/unidades.jpeg'
 import accessibilityImage from '../imagenes/butaca3.jpeg'
-import seatViewImage from '../imagenes/butaca4.png'
-import seatDetailImage from '../imagenes/butaca5.png'
-import onboardService1 from '../imagenes/servicio1.jpeg'
-import onboardService2 from '../imagenes/servicio2.png'
-import onboardService3 from '../imagenes/servicio3.jpeg'
-import onboardService4 from '../imagenes/servicio4.jpeg'
+import onboardService1 from '../imagenes/servicios/servicio1.jpeg'
+import onboardService2 from '../imagenes/servicios/servicio2.png'
+import onboardService3 from '../imagenes/servicios/servicio3.jpeg'
+import onboardService4 from '../imagenes/servicios/servicio4.jpeg'
 import confidenceImage from '../imagenes/confianza.jpeg'
 import ceferinoLogo from '../imagenes/logo_cefe1.png'
 import './App.css'
@@ -36,21 +41,34 @@ function generateOtp() {
 
 const doubleDeckPhotos = [
   {
-    image: doubleDeckUnit1,
-    alt: 'Colectivo doble piso de Ceferino en ruta',
+    image: unit1Image,
+    alt: 'Unidad 1 de la flota de Ceferino',
   },
   {
-    image: doubleDeckUnit2,
-    alt: 'Interior de una unidad doble piso de Ceferino',
+    image: unit2Image,
+    alt: 'Unidad 2 de la flota de Ceferino',
   },
   {
-    image: doubleDeckUnit3,
-    alt: 'Unidades doble piso de Ceferino',
+    image: unit3Image,
+    alt: 'Unidad 3 de la flota de Ceferino',
   },
   {
-    image: doubleDeckUnit4,
-    alt: 'Colectivo doble piso de Ceferino en ruta',
+    image: unit4Image,
+    alt: 'Unidad 4 de la flota de Ceferino',
   },
+  {
+    image: unit5Image,
+    alt: 'Unidad 5 de la flota de Ceferino',
+  },
+]
+
+const comfortPhotos = [
+  { image: comfort1Image, alt: 'Butacas del interior del colectivo' },
+  { image: comfort2Image, alt: 'Interior y asientos del colectivo' },
+  { image: comfort3Image, alt: 'Detalle del espacio de las butacas' },
+  { image: comfort4Image, alt: 'Asientos confortables para el viaje' },
+  { image: comfort5Image, alt: 'Butacas y pasillo del colectivo' },
+  { image: comfort6Image, alt: 'Interior del colectivo Ceferino' },
 ]
 
 const onboardServices = [
@@ -182,6 +200,7 @@ function App() {
     message: '',
   })
   const fleetGalleryRef = useRef(null)
+  const comfortGalleryRef = useRef(null)
   const onboardGalleryRef = useRef(null)
   const photoTriggerRef = useRef(null)
   const photoViewerCloseRef = useRef(null)
@@ -222,6 +241,12 @@ function App() {
   const scrollGallery = (galleryRef, direction) => {
     const gallery = galleryRef.current
     if (!gallery) return
+
+    const maxScrollLeft = gallery.scrollWidth - gallery.clientWidth
+    if (direction > 0 && gallery.scrollLeft >= maxScrollLeft - 1) {
+      gallery.scrollTo({ left: 0, behavior: 'instant' })
+      return
+    }
 
     const firstPhoto = gallery.querySelector('.fleet-photo')
     const gap = Number.parseFloat(getComputedStyle(gallery).gap) || 0
@@ -562,22 +587,6 @@ function App() {
 
       <section className="comfort-section" id="confort">
         <div className="comfort-layout section-wrap">
-          <div className="comfort-split">
-            <figure className="comfort-panel">
-              <img
-                src={seatViewImage}
-                alt="Vista del pasillo y las butacas reclinables del colectivo"
-                loading="lazy"
-              />
-            </figure>
-            <figure className="comfort-panel">
-              <img
-                src={seatDetailImage}
-                alt="Detalle de las butacas amplias del colectivo"
-                loading="lazy"
-              />
-            </figure>
-          </div>
           <div className="comfort-copy">
             <p className="eyebrow">Pensado para tu viaje</p>
             <h2 className="comfort-title" id="comfort-title">
@@ -586,6 +595,41 @@ function App() {
             <p className="comfort-description">
               <SplitText text="Cada detalle tiene un propósito. Porque el confort también forma parte del viaje." />
             </p>
+          </div>
+          <div className="fleet-gallery-wrap comfort-gallery-wrap">
+            <button
+              aria-label="Ver imagen de confort anterior"
+              className="fleet-gallery-arrow fleet-gallery-arrow-prev"
+              onClick={() => scrollGallery(comfortGalleryRef, -1)}
+              type="button"
+            >
+              <ArrowIcon />
+            </button>
+            <div className="fleet-gallery comfort-gallery" ref={comfortGalleryRef}>
+              {comfortPhotos.map((photo) => (
+                <figure className="fleet-photo" key={photo.image}>
+                  <button
+                    aria-label={`Ampliar imagen: ${photo.alt}`}
+                    className="fleet-photo-button"
+                    onClick={(event) => {
+                      photoTriggerRef.current = event.currentTarget
+                      setSelectedPhoto(photo)
+                    }}
+                    type="button"
+                  >
+                    <img src={photo.image} alt={photo.alt} loading="lazy" />
+                  </button>
+                </figure>
+              ))}
+            </div>
+            <button
+              aria-label="Ver imagen de confort siguiente"
+              className="fleet-gallery-arrow fleet-gallery-arrow-next"
+              onClick={() => scrollGallery(comfortGalleryRef, 1)}
+              type="button"
+            >
+              <ArrowIcon />
+            </button>
           </div>
         </div>
         <div className="comfort-accessibility section-wrap">

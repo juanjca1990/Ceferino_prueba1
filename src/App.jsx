@@ -129,6 +129,38 @@ function WhatsAppIcon() {
   )
 }
 
+function FacebookIcon() {
+  return (
+    <svg
+      aria-hidden="true"
+      className="contact-icon"
+      viewBox="0 0 24 24"
+      fill="currentColor"
+    >
+      <path d="M13.7 22v-8h2.7l.4-3.1h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.5c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.2H7.6V14h2.7v8h3.4Z" />
+    </svg>
+  )
+}
+
+function InstagramIcon() {
+  return (
+    <svg
+      aria-hidden="true"
+      className="contact-icon"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.4" cy="6.6" r="0.8" fill="currentColor" stroke="none" />
+    </svg>
+  )
+}
+
 function SplitText({ text, className = '' }) {
   const textRef = useRef(null)
   const [isVisible, setIsVisible] = useState(false)
@@ -577,7 +609,7 @@ function App() {
           </div>
         )}
         <p className="fleet-range-copy">
-          <SplitText text="UNIDADES PARA CADA GRUPO,ELEGI LA OPCION IDEAL SEGUN LA CANTIDAD DE PASAJEROS." />
+          <SplitText text="UNIDADES PARA CADA GRUPO,ELEGÍ LA OPCION IDEAL SEGUN LA CANTIDAD DE PASAJEROS." />
         </p>
         <div className="fleet-range">
           <img
@@ -771,22 +803,42 @@ function App() {
           <p>
             <SplitText text="Escribinos para organizar tu próximo recorrido." />
           </p>
-          <div className="contact-actions">
-            <a
-              className="button button-light contact-button"
-              href="https://wa.me/?text=Hola%2C%20quiero%20hacer%20una%20consulta%20sobre%20Ceferino"
-              rel="noreferrer"
-              target="_blank"
-            >
-              <WhatsAppIcon /> WhatsApp
-            </a>
-          </div>
+              <div className="contact-socials" aria-label="Redes sociales">
+                <a
+                  aria-label="WhatsApp"
+                  className="contact-social-link"
+                  href="https://wa.me/5492804403773?text=Hola%2C%20quiero%20hacer%20una%20consulta%20sobre%20Ceferino"
+                  rel="noreferrer"
+                  target="_blank"
+                >
+                  <WhatsAppIcon />
+                </a>
+                <a
+                  aria-label="Facebook"
+                  className="contact-social-link"
+                  href="https://www.facebook.com/share/1AC61zjyTh/"
+                  rel="noreferrer"
+                  target="_blank"
+                >
+                  <FacebookIcon />
+                </a>
+                <a
+                  aria-label="Instagram"
+                  className="contact-social-link"
+                  href="https://www.instagram.com/transportesceferino?gwpx=eHFpNzQ2eHc1eTIy"
+                  rel="noreferrer"
+                  target="_blank"
+                >
+                  <InstagramIcon />
+                </a>
+              </div>
           {contactStep === 'form' && (
             <form className="contact-form" onSubmit={handleRequestOtp} noValidate>
               <div className="contact-fields">
                 <label className="contact-field">
                   <span>Nombre</span>
                   <input
+                    placeholder="tu nombre"
                     autoComplete="name"
                     maxLength={100}
                     name="name"
@@ -798,6 +850,7 @@ function App() {
                 <label className="contact-field">
                   <span>Email</span>
                   <input
+                    placeholder="tu email"
                     autoComplete="email"
                     maxLength={254}
                     name="email"
@@ -810,6 +863,7 @@ function App() {
                 <label className="contact-field contact-field-full">
                   <span>Mensaje</span>
                   <textarea
+                    placeholder="Escribí tu consulta"
                     maxLength={2000}
                     name="message"
                     onChange={handleContactFieldChange}
@@ -824,7 +878,7 @@ function App() {
                 disabled={isSending}
                 type="submit"
               >
-                {isSending ? 'Enviando código…' : 'Enviar código de verificación'}
+                {isSending ? 'Enviando código…' : 'Obtener código de verificación'}
               </button>
             </form>
           )}

@@ -526,11 +526,11 @@ function App() {
               <SplitText text="CUANDO SE TRATA" />
             </p>
             <p className="split-heading-line">
-              <SplitText text="DE VIAJAR" />
+              <SplitText text="DE VIAJAR." />
             </p>
           </div>
           <p className="hero-description">
-            <SplitText text="Años de experiencia y un compromiso que se renueva en cada recorrido" />
+            <SplitText text="Años de experiencia y un compromiso que se renueva en cada recorrido." />
           </p>
           <div className="hero-actions">
             <a className="button button-dark" href="#contacto">
@@ -544,7 +544,7 @@ function App() {
         <div className="fleet-heading">
           <p className="eyebrow">Nuestra flota</p>
           <h2 className="fleet-title">
-            <SplitText text="SERVICIO DOBLE PISO, UNIDADES PENSADAS PARA VIAJAR MEJOR" />
+            <SplitText text="SERVICIO DOBLE PISO, UNIDADES PENSADAS PARA VIAJAR MEJOR." />
           </h2>
         </div>
 
@@ -625,10 +625,10 @@ function App() {
           <div className="comfort-copy section-heading">
             <div>
               <p className="eyebrow">
-                <SplitText text="Pensado para tu viaje" />
+                <SplitText text="Pensado para tu viaje." />
               </p>
               <h2 className="comfort-title" id="comfort-title">
-                <SplitText text="CONFORT EN CADA RECORRIDO" />
+                <SplitText text="CONFORT EN CADA RECORRIDO." />
               </h2>
             </div>
             <p className="comfort-description section-intro">
@@ -673,7 +673,7 @@ function App() {
         </div>
         <div className="comfort-accessibility section-wrap">
           <h2 className="comfort-accessibility-copy" id="confidence-title">
-              <SplitText text="ASIENTOS CONFORTABLES Y ESPACIOSOS, INCLUYENDO UN SECTOR ESPECIAL PARA PERSONAS CON MOVIDAD REDUCIDA" />
+              <SplitText text="ASIENTOS CONFORTABLES Y ESPACIOSOS, INCLUYENDO UN SECTOR ESPECIAL PARA PERSONAS CON MOVIDAD REDUCIDA." />
             </h2>
           <figure className="comfort-accessibility-image">
             <img
@@ -693,12 +693,12 @@ function App() {
       >
         <div className="section-heading">
           <div>
-            <p className="eyebrow">Una experiencia más completa</p>
+            <p className="eyebrow">Una experiencia más completa.</p>
             <h2
               className="onboard-services-title"
               id="onboard-services-title"
             >
-              <SplitText text="SERVICIOS A BORDO" />
+              <SplitText text="SERVICIOS A BORDO." />
             </h2>
           </div>
           <p className="section-intro">
@@ -765,7 +765,7 @@ function App() {
             loading="lazy"
           />
           <div className="confidence-copy">
-            <p className="eyebrow fuente-nova">La experiencia de viajar con Ceferino</p>
+            <p className="eyebrow fuente-nova">La experiencia de viajar con Ceferino.</p>
             <h2 className="confidence-title" id="confidence-title">
               <SplitText text="LA CONFIANZA DE QUIENES NOS ELIGEN. LA CONFIANZA QUE CONSTRUIMOS VIAJE A VIAJE." />
             </h2>

@@ -486,14 +486,17 @@ function App() {
           src={colectivoImage}
         />
         <div className="hero-copy">
-          <p className="eyebrow">
-            <span className="eyebrow-dot" />
-            Transportes Ceferino
-          </p>
-          <h1 className="split-heading">
-            <SplitText text="UN VERDADERO ALIADO CUANDO SE TRATA DE VIAJAR." />
-            <br />
-          </h1>
+          <div aria-level="1" className="split-heading" role="heading">
+            <p className="split-heading-line">
+              <SplitText text="UN VERDADERO ALIADO" />
+            </p>
+            <p className="split-heading-line">
+              <SplitText text="CUANDO SE TRATA" />
+            </p>
+            <p className="split-heading-line">
+              <SplitText text="DE VIAJAR" />
+            </p>
+          </div>
           <p className="hero-description">
             <SplitText text="Años de experiencia y un compromiso que se renueva en cada recorrido" />
           </p>
@@ -573,26 +576,30 @@ function App() {
             </div>
           </div>
         )}
+        <p className="fleet-range-copy">
+          <SplitText text="UNIDADES PARA CADA GRUPO,ELEGI LA OPCION IDEAL SEGUN LA CANTIDAD DE PASAJEROS." />
+        </p>
         <div className="fleet-range">
           <img
             src={fleetRangeImage}
             alt="Minibús y ómnibus de Ceferino estacionados juntos"
             loading="lazy"
           />
-          <p className="fleet-range-copy">
-            <SplitText text="UNIDADES PARA CADA GRUPO,ELEGI LA OPCION IDEAL SEGUN LA CANTIDAD DE PASAJEROS." />
-          </p>
         </div>
       </section>
 
       <section className="comfort-section" id="confort">
         <div className="comfort-layout section-wrap">
-          <div className="comfort-copy">
-            <p className="eyebrow">Pensado para tu viaje</p>
-            <h2 className="comfort-title" id="comfort-title">
-              <SplitText text="CONFORT EN CADA RECORRIDO" />
-            </h2>
-            <p className="comfort-description">
+          <div className="comfort-copy section-heading">
+            <div>
+              <p className="eyebrow">
+                <SplitText text="Pensado para tu viaje" />
+              </p>
+              <h2 className="comfort-title" id="comfort-title">
+                <SplitText text="CONFORT EN CADA RECORRIDO" />
+              </h2>
+            </div>
+            <p className="comfort-description section-intro">
               <SplitText text="Cada detalle tiene un propósito. Porque el confort también forma parte del viaje." />
             </p>
           </div>
@@ -633,9 +640,9 @@ function App() {
           </div>
         </div>
         <div className="comfort-accessibility section-wrap">
-          <p className="comfort-accessibility-copy ">
-            <SplitText text="Asientos confortables y espaciosos, incluyendo un sector especial para personas con movilidad reducida" />
-          </p>
+          <h2 className="comfort-accessibility-copy" id="confidence-title">
+              <SplitText text="ASIENTOS CONFORTABLES Y ESPACIOSOS, INCLUYENDO UN SECTOR ESPECIAL PARA PERSONAS CON MOVIDAD REDUCIDA" />
+            </h2>
           <figure className="comfort-accessibility-image">
             <img
               src={accessibilityImage}
@@ -881,7 +888,6 @@ function App() {
               {contactStatus.message}
             </p>
           )}
-          <span className="contact-decoration" aria-hidden="true">c.</span>
         </div>
       </section>
 

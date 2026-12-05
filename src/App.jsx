@@ -435,7 +435,7 @@ function App() {
         config.serviceId,
         config.contactTemplateId,
         {
-          to_email: 'juancruzalvarez1990@gmail.com',
+          to_email: 'ceferinotransportes@gmail.com',
           from_name: contactForm.name.trim(),
           from_email: contactForm.email.trim(),
           reply_to: contactForm.email.trim(),

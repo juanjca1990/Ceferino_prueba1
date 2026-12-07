@@ -187,6 +187,11 @@ main {
   font-size: 50px;
 }
 
+.split-heading-line-menor {
+  margin: 0;
+  font-size: 18px;
+}
+
 .hero-description {
   max-width: 430px;
   margin: 25px 0 0;
@@ -249,7 +254,7 @@ main {
   margin: 0;
   color: var(--ink);
   font-family: var(--title);
-  font-size: clamp(42px, 6vw, 50px);
+  font-size: clamp(39px, 6vw, 39px);
   font-weight: 400;
   letter-spacing: -3px;
   line-height: 1.02;
@@ -411,7 +416,7 @@ main {
   margin: 72px 0 24px;
   color: var(--ink);
   font-family: var(--title);
-  font-size: clamp(38px, 6vw, 40px);
+  font-size: clamp(39px, 6vw, 39px);
   letter-spacing: -2.5px;
   line-height: 1.04;
 }
@@ -433,10 +438,10 @@ main {
   margin: 0;
   color: var(--ink);
   font-family: var(--title);
-  font-size: clamp(36px, 4vw, 52px);
+  font-size: clamp(39px, 6vw, 39px);
   font-weight: 400;
-  letter-spacing: -2px;
-  line-height: 1.08;
+  letter-spacing: -2.5px;
+  line-height: 1.04;
 }
 
 .comfort-description {
@@ -481,8 +486,8 @@ main {
   margin: 0;
   color: var(--ink);
   font-family: var(--title);
-  font-size: clamp(36px, 4.7vw, 30px);
-  line-height: 1.05;
+  font-size: clamp(39px, 6vw, 39px);
+  line-height: 1.04;
 }
 
 .onboard-services {
@@ -540,10 +545,10 @@ main {
   margin: 0;
   color: var(--ink);
   font-family: var(--title);
-  font-size: clamp(36px, 4.7vw, 40px);
+  font-size: clamp(39px, 6vw, 39px);
   font-weight: 400;
-  letter-spacing: -2.2px;
-  line-height: 1.05;
+  letter-spacing: -2.5px;
+  line-height: 1.04;
 }
 
 .section-heading {
@@ -565,10 +570,10 @@ main {
   margin: 0;
   color: var(--ink);
   font-family: var(--title);
-  font-size: clamp(34px, 4vw, 47px);
+  font-size: clamp(39px, 6vw, 39px);
   font-weight: 400;
-  letter-spacing: -1.8px;
-  line-height: 1.08;
+  letter-spacing: -2.5px;
+  line-height: 1.04;
 }
 
 .section-intro {
@@ -685,6 +690,11 @@ main {
 
 .button-light:hover {
   background: #fff;
+}
+
+
+.texto-planifica{
+  font-size: 30px;
 }
 
 .contact-icon {
@@ -1088,8 +1098,8 @@ main {
 
   .comfort-accessibility {
     grid-template-areas:
-      "video"
-      "copy";
+      "copy"
+      "video";
     grid-template-columns: 1fr;
     gap: 22px;
     margin-top: 48px;

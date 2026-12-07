@@ -529,8 +529,12 @@ function App() {
               <SplitText text="DE VIAJAR." />
             </p>
           </div>
-          <p className="hero-description">
-            <SplitText text="Años de experiencia y un compromiso que se renueva en cada recorrido." />
+          <br />
+          <p className="split-heading-line-menor">
+            <SplitText text="Años de experiencia y un compromiso." />
+          </p>
+             <p className="split-heading-line-menor">
+            <SplitText text="que se renueva en cada recorrido." />
           </p>
           <div className="hero-actions">
             <a className="button button-dark" href="#contacto">
@@ -609,7 +613,7 @@ function App() {
           </div>
         )}
         <p className="fleet-range-copy">
-          <SplitText text="UNIDADES PARA CADA GRUPO,ELEGÍ LA OPCION IDEAL SEGUN LA CANTIDAD DE PASAJEROS." />
+          <SplitText text="UNIDADES PARA CADA GRUPO,ELEGI LA OPCION IDEAL SEGUN LA CANTIDAD DE PASAJEROS." />
         </p>
         <div className="fleet-range">
           <img
@@ -803,7 +807,7 @@ function App() {
       <section className="contact-section" id="contacto">
         <div className="contact-inner section-wrap">
           <p className="eyebrow">Estamos para ayudarte</p>
-          <h3><SplitText text="TU PROXIMO VIAJE, PLANEALO CON NOSOTROS." /></h3>
+          <h3 className="texto-planifica"><SplitText text="Planifica tu proximo viaje con nosotros." /></h3>
           <p>
             <SplitText text="Escribinos para organizar tu próximo recorrido." />
           </p>

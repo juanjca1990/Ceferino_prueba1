@@ -13,7 +13,7 @@ import comfort4Image from '../imagenes/confort/butacas4.jpg'
 import comfort5Image from '../imagenes/confort/butacas5.jpg'
 import comfort6Image from '../imagenes/confort/butacas6.jpg'
 import fleetRangeImage from '../imagenes/unidades.jpeg'
-import accessibilityImage from '../imagenes/butaca3.jpeg'
+import accessibilityVideo from '../imagenes/movreducida.mp4'
 import onboardService1 from '../imagenes/servicios/servicio1.jpeg'
 import onboardService2 from '../imagenes/servicios/servicio2.png'
 import onboardService3 from '../imagenes/servicios/servicio3.jpeg'
@@ -676,11 +676,15 @@ function App() {
               <SplitText text="ASIENTOS CONFORTABLES Y ESPACIOSOS, INCLUYENDO UN SECTOR ESPECIAL PARA PERSONAS CON MOVIDAD REDUCIDA." />
             </h2>
           <figure className="comfort-accessibility-image">
-            <img
-              src={accessibilityImage}
-              alt="Butaca y sector accesible para personas con movilidad reducida"
-              loading="lazy"
-            />
+              <video
+                aria-label="Video del sector accesible para personas con movilidad reducida"
+                controls
+                playsInline
+                preload="metadata"
+              >
+                <source src={accessibilityVideo} type="video/mp4" />
+                Tu navegador no admite la reproducción de video.
+              </video>
           </figure>
 
         </div>

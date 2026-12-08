@@ -531,7 +531,7 @@ function App() {
           </div>
           <br />
           <p className="split-heading-line-menor">
-            <SplitText text="Años de experiencia y un compromiso." />
+            <SplitText text="Años de experiencia y un compromiso" />
           </p>
              <p className="split-heading-line-menor">
             <SplitText text="que se renueva en cada recorrido." />
@@ -631,9 +631,9 @@ function App() {
               <p className="eyebrow">
                 <SplitText text="Pensado para tu viaje." />
               </p>
-              <h2 className="comfort-title" id="comfort-title">
+              <p className="comfort-title">
                 <SplitText text="CONFORT EN CADA RECORRIDO." />
-              </h2>
+              </p>
             </div>
             <p className="comfort-description section-intro">
               <SplitText text="Cada detalle tiene un propósito. Porque el confort también forma parte del viaje." />

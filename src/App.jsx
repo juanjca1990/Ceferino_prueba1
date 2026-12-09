@@ -856,7 +856,7 @@ function App() {
           <div className="tailored-travel-actions">
             <div className="tailored-travel-action-group">
               <p className="tailored-travel-action-label">
-                Cotizá el viaje de tu grupo
+                Cotiza el viaje de tu grupo
               </p>
               <a
                 aria-label="Cotizar el viaje por WhatsApp"
@@ -870,7 +870,7 @@ function App() {
             </div>
             <div className="tailored-travel-action-group">
               <span className="tailored-travel-action-label">
-                Conocé Santinia
+                Conoce Santinia
               </span>
               <a
                 aria-label="Instagram"

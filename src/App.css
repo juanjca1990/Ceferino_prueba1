@@ -776,8 +776,8 @@ main {
 }
 
 .contact-social-link {
-  width: 42px;
-  height: 42px;
+  width: 50px;
+  height: 50px;
   display: grid;
   place-items: center;
   border: 1px solid rgba(255, 255, 255, 0.62);
@@ -1361,5 +1361,227 @@ main {
   }
   .about-copy > p.nosotros-description {
     font-size: 15px;
+  }
+}
+
+.tailored-travel {
+  scroll-margin-top: 68px;
+  padding: 72px 24px 40px;
+  background: #f7f6f2;
+  color: #242424;
+  text-align: center;
+}
+
+.tailored-travel-inner {
+  width: min(1120px, 100%);
+  margin-inline: auto;
+}
+
+.tailored-travel-brands {
+  min-height: 86px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 0 0 12px;
+}
+
+.tailored-travel-ceferino {
+  width: clamp(210px, 28vw, 340px);
+  height: 86px;
+  object-fit: cover;
+  object-position: center;
+}
+
+.tailored-travel-santinia {
+  width: clamp(165px, 22vw, 240px);
+  height: auto;
+  object-fit: contain;
+}
+
+.tailored-travel-eyebrow {
+  margin: 0 0 14px;
+  color: var(--blue);
+  font-family: var(--subsans);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+}
+
+.tailored-travel-title {
+  margin: 0;
+  font-family: var(--title);
+  font-size: clamp(30px, 4vw, 38px);
+  font-weight: 700;
+  letter-spacing: -0.7px;
+  line-height: 1.16;
+}
+
+.tailored-travel-intro {
+  max-width: 660px;
+  margin: 16px auto 38px;
+  color: #6a6865;
+  font-family: var(--subtitle);
+  font-size: 20px;
+  line-height: 1.7;
+}
+
+.tailored-travel-services {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  text-align: left;
+}
+
+.tailored-travel-card {
+  min-height: 168px;
+  padding: 22px 22px 20px;
+  border: 1px solid rgba(16, 42, 130, 0.12);
+  border-radius: 14px;
+  background: var(--yellow);
+  color: var(--blue);
+  box-shadow: 0 5px 20px rgba(48, 42, 34, 0.055);
+}
+
+.tailored-travel-number {
+  color: var(--blue);
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.tailored-travel-card h4 {
+  margin: 12px 0 7px;
+  font-family: var(--title);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.tailored-travel-card p {
+  margin: 0;
+  color: var(--blue);
+  font-family: var(--subtitle);
+  font-size: 20px;
+  line-height: 1.65;
+}
+
+.tailored-travel-promise {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 46px 0 24px;
+  font-family: var(--subtitle);
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+.tailored-travel-promise strong {
+  color: var(--blue);
+  font-weight: 700;
+}
+
+.tailored-travel-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+}
+
+.tailored-travel-action-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tailored-travel-action-label {
+  font-family: var(--subtitle);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.tailored-travel-legal {
+  margin: 28px 0 0;
+  color: #99958e;
+  font-family: var(--serif);
+  font-size: 9px;
+}
+
+@media (max-width: 900px) {
+  .tailored-travel-services {
+    gap: 12px;
+  }
+
+  .tailored-travel-card {
+    padding-inline: 17px;
+  }
+}
+
+@media (max-width: 680px) {
+  .tailored-travel {
+    scroll-margin-top: 52px;
+    padding: 58px 20px 34px;
+  }
+
+  .tailored-travel-brands {
+    min-height: 58px;
+    gap: 7px;
+  }
+
+  .tailored-travel-ceferino {
+    width: 180px;
+    height: 58px;
+  }
+
+  .tailored-travel-santinia {
+    width: 130px;
+  }
+
+  .tailored-travel-title {
+    font-size: clamp(19px, 8vw, 19px);
+  }
+
+  .tailored-travel-eyebrow {
+    margin-bottom: 10px;
+    font-size: 12px;
+  }
+
+  .tailored-travel-intro {
+    margin-bottom: 28px;
+    font-size: 15px;
+  }
+
+  .tailored-travel-card h4 {
+    margin: 10px 0 5px;
+    font-size: 18px;
+  }
+
+  .tailored-travel-card p{
+    font-size: 15px;
+  }
+
+  .tailored-travel-services {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .tailored-travel-card {
+    min-height: 0;
+    padding: 18px;
+  }
+
+  .tailored-travel-action-label {
+    font-size: 16px;
+  } 
+
+  .tailored-travel-promise {
+    margin-top: 34px;
+    font-size: 15px;
+  }
+
+  .tailored-travel-actions {
+    flex-direction: column;
+    gap: 14px;
   }
 }

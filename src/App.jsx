@@ -20,6 +20,8 @@ import onboardService3 from '../imagenes/servicios/servicio3.jpeg'
 import onboardService4 from '../imagenes/servicios/servicio4.jpeg'
 import confidenceImage from '../imagenes/confianza.jpeg'
 import ceferinoLogo from '../imagenes/logo_cefe1.png'
+import ceferinoTravelLogo from '../imagenes/logo_cefe2.png'
+import santiniaLogo from '../imagenes/santinia.png'
 import './App.css'
 
 const currentYear = new Date().getFullYear()
@@ -502,6 +504,9 @@ function App() {
           <a href="#confianza" onClick={closeMenu}>
             Confianza
           </a>
+          <a href="#viajes-a-medida" onClick={closeMenu}>
+            Viajes a medida
+          </a>
           <a href="#nosotros" onClick={closeMenu}>
             Sobre nosotros
           </a>
@@ -778,6 +783,118 @@ function App() {
               <SplitText text="LA CONFIANZA DE QUIENES NOS ELIGEN. LA CONFIANZA QUE CONSTRUIMOS VIAJE A VIAJE." />
             </h2>
           </div>
+        </div>
+      </section>
+
+      <section
+        className="tailored-travel"
+        id="viajes-a-medida"
+        aria-labelledby="tailored-travel-title"
+      >
+        <div className="tailored-travel-inner">
+          <h2 className="tailored-travel-brands" id="tailored-travel-title">
+            <img
+              className="tailored-travel-ceferino"
+              src={ceferinoTravelLogo}
+              alt="Transportes Ceferino"
+            />
+            <img
+              className="tailored-travel-santinia"
+              src={santiniaLogo}
+              alt="Santinia"
+            />
+          </h2>
+          <p className="tailored-travel-eyebrow">Viajes grupales</p>
+          <p className="tailored-travel-title">
+            CEFERINO PONE EL MICRO.
+            <br />
+            SANTINIA ARMA EL VIAJE.
+          </p>
+          <p className="tailored-travel-intro">
+            Para grupos, contingentes, delegaciones y empresas: sumamos la
+            gestión integral del viaje y el alojamiento a tu traslado. Un solo
+            equipo, un solo programa y todo coordinado desde la salida hasta la
+            vuelta.
+          </p>
+
+          <div className="tailored-travel-services">
+            <article className="tailored-travel-card">
+              <span className="tailored-travel-number">01</span>
+              <h4>Programa a medida para tu grupo</h4>
+              <p>
+                Diseñamos el itinerario según el perfil del grupo: fechas,
+                paradas, excursiones y tiempos de viaje coordinados con el
+                traslado.
+              </p>
+            </article>
+            <article className="tailored-travel-card">
+              <span className="tailored-travel-number">02</span>
+              <h4>Alojamiento grupal confirmado</h4>
+              <p>
+                Cotizamos y reservamos hoteles, cabañas o apart con tarifa
+                grupal y armamos la distribución de habitaciones. El grupo sale
+                con todo confirmado.
+              </p>
+            </article>
+            <article className="tailored-travel-card">
+              <span className="tailored-travel-number">03</span>
+              <h4>Coordinación de punta a punta</h4>
+              <p>
+                Un solo contacto para el organizador del grupo: reservas,
+                vouchers, horarios y cualquier imprevisto, resueltos antes,
+                durante y después del viaje.
+              </p>
+            </article>
+          </div>
+
+          <p className="tailored-travel-promise">
+            Organizar un viaje grupal puede ser un dolor de cabeza.
+            <strong>
+              O puede ser solo decir "vamos" y que el resto lo hagamos nosotros.
+            </strong>
+          </p>
+          <div className="tailored-travel-actions">
+            <div className="tailored-travel-action-group">
+              <p className="tailored-travel-action-label">
+                Cotizá el viaje de tu grupo
+              </p>
+              <a
+                aria-label="Cotizar el viaje por WhatsApp"
+                className="contact-social-link"
+                href="https://wa.me/5492804300845?text=Hola%2C%20quiero%20cotizar%20un%20viaje%20grupal"
+                rel="noreferrer"
+                target="_blank"
+              >
+                <WhatsAppIcon />
+              </a>
+            </div>
+            <div className="tailored-travel-action-group">
+              <span className="tailored-travel-action-label">
+                Conocé Santinia
+              </span>
+              <a
+                aria-label="Instagram"
+                className="contact-social-link"
+                href="https://www.instagram.com/santinia.travel/"
+                rel="noreferrer"
+                target="_blank"
+              >
+                <InstagramIcon />
+              </a>
+              <a
+                aria-label="Facebook"
+                className="contact-social-link"
+                href="https://www.facebook.com/santinia.travel/"
+                rel="noreferrer"
+                target="_blank"
+              >
+                <FacebookIcon />
+              </a>
+            </div>
+          </div>
+          <p className="tailored-travel-legal">
+            Santinia · Agencia de viajes y turismo.
+          </p>
         </div>
       </section>
 

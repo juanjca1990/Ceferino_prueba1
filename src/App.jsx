@@ -1,27 +1,30 @@
 import { useEffect, useRef, useState } from 'react'
 import emailjs from '@emailjs/browser'
-import colectivoImage from '../imagenes/imagen_principal.jpeg'
-import unit1Image from '../imagenes/unidades/unidad1.jpg'
-import unit2Image from '../imagenes/unidades/unidad2.jpg'
-import unit3Image from '../imagenes/unidades/unidad3.jpg'
-import unit4Image from '../imagenes/unidades/unidad4.jpg'
-import unit5Image from '../imagenes/unidades/unidad5.jpeg'
-import comfort1Image from '../imagenes/confort/butacas1.jpg'
-import comfort2Image from '../imagenes/confort/butacas2.jpg'
-import comfort3Image from '../imagenes/confort/butacas3.jpg'
-import comfort4Image from '../imagenes/confort/butacas4.jpg'
-import comfort5Image from '../imagenes/confort/butacas5.jpg'
-import comfort6Image from '../imagenes/confort/butacas6.jpg'
-import fleetRangeImage from '../imagenes/unidades.jpeg'
+// declaracion de ruta de imagenes
+import colectivoImage from '../imagenes/imagen_principal.webp'
+import unit1Image from '../imagenes/unidades/unidad1.webp'
+import unit2Image from '../imagenes/unidades/unidad2.webp'
+import unit3Image from '../imagenes/unidades/unidad3.webp'
+import unit4Image from '../imagenes/unidades/unidad4.webp'
+import unit5Image from '../imagenes/unidades/unidad5.webp'
+import comfort1Image from '../imagenes/confort/butacas1.webp'
+import comfort2Image from '../imagenes/confort/butacas2.webp'
+import comfort3Image from '../imagenes/confort/butacas3.webp'
+import comfort4Image from '../imagenes/confort/butacas4.webp'
+import comfort5Image from '../imagenes/confort/butacas5.webp'
+import comfort6Image from '../imagenes/confort/butacas6.webp'
+import fleetRangeImage from '../imagenes/unidades.webp'
 import accessibilityVideo from '../imagenes/movreducida.mp4'
-import onboardService1 from '../imagenes/servicios/servicio1.jpeg'
-import onboardService2 from '../imagenes/servicios/servicio2.png'
-import onboardService3 from '../imagenes/servicios/servicio3.jpeg'
-import onboardService4 from '../imagenes/servicios/servicio4.jpeg'
-import confidenceImage from '../imagenes/confianza.jpeg'
-import ceferinoLogo from '../imagenes/logo_cefe1.png'
-import ceferinoTravelLogo from '../imagenes/logo_cefe2.png'
-import santiniaLogo from '../imagenes/santinia.png'
+import onboardService1 from '../imagenes/servicios/servicio1.webp'
+import onboardService2 from '../imagenes/servicios/servicio2.webp'
+import onboardService3 from '../imagenes/servicios/servicio3.webp'
+import onboardService4 from '../imagenes/servicios/servicio4.webp'
+import confidenceImage from '../imagenes/confianza.webp'
+import ceferinoLogo from '../imagenes/logo_cefe1.webp'
+import ceferinoTravelLogo from '../imagenes/logo_cefe2.webp'
+import santiniaLogo from '../imagenes/santinia.webp'
+// fin declaracion de ruta de imagenes
+
 import './App.css'
 
 const currentYear = new Date().getFullYear()
@@ -41,27 +44,13 @@ function generateOtp() {
   return String(100000 + (randomValue[0] % range))
 }
 
-const doubleDeckPhotos = [
-  {
-    image: unit1Image,
-    alt: 'Unidad 1 de la flota de Ceferino',
-  },
-  {
-    image: unit2Image,
-    alt: 'Unidad 2 de la flota de Ceferino',
-  },
-  {
-    image: unit3Image,
-    alt: 'Unidad 3 de la flota de Ceferino',
-  },
-  {
-    image: unit4Image,
-    alt: 'Unidad 4 de la flota de Ceferino',
-  },
-  {
-    image: unit5Image,
-    alt: 'Unidad 5 de la flota de Ceferino',
-  },
+// declaraciones de textos "ALT" de imagenes
+const unitPhotos = [
+  { image: unit1Image, alt: 'Unidad 1 de la flota de Ceferino'},
+  { image: unit2Image, alt: 'Unidad 2 de la flota de Ceferino'},
+  { image: unit3Image, alt: 'Unidad 3 de la flota de Ceferino'},
+  { image: unit4Image,alt: 'Unidad 4 de la flota de Ceferino'},
+  { image: unit5Image, alt: 'Unidad 5 de la flota de Ceferino'},
 ]
 
 const comfortPhotos = [
@@ -74,27 +63,13 @@ const comfortPhotos = [
 ]
 
 const onboardServices = [
-  {
-    image: onboardService1,
-    title: 'Conexion a bordo',
-    alt: 'Pasajera usando una computadora portátil en su asiento',
-  },
-  {
-    image: onboardService2,
-    title: 'Conector de carga a tus manos',
-    alt: 'Conector ubicado junto a una butaca',
-  },
-  {
-    image: onboardService3,
-    title: 'Bebidas a bordo',
-    alt: 'Dispensadores de bebidas entre las butacas',
-  },
-  {
-    image: onboardService4,
-    title: 'Entretenimiento',
-    alt: 'Pantallas de entretenimiento frente a las butacas',
-  },
+  { image: onboardService1, title: 'Conexion a bordo', alt: 'Pasajera usando una computadora portátil en su asiento'},
+  { image: onboardService2, title: 'Conector de carga a tus manos', alt: 'Conector ubicado junto a una butaca'},
+  { image: onboardService3, title: 'Bebidas a bordo',alt: 'Dispensadores de bebidas entre las butacas'},
+  { image: onboardService4, title: 'Entretenimiento',alt: 'Pantallas de entretenimiento frente a las butacas'},
 ]
+
+// fin declaraciones de textos "ALT" de imagenes
 
 function ArrowIcon({ diagonal = false }) {
   return (
@@ -567,7 +542,7 @@ function App() {
             <ArrowIcon />
           </button>
           <div className="fleet-gallery" ref={fleetGalleryRef}>
-            {doubleDeckPhotos.map((photo) => (
+            {unitPhotos.map((photo) => (
               <figure className="fleet-photo" key={photo.image}>
                 <button
                   aria-label={`Ampliar imagen: ${photo.alt}`}

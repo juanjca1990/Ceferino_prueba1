@@ -2,6 +2,11 @@ main {
   overflow-x: clip;
 }
 
+html {
+  /* Evita que Safari en iPhone agrande el texto de forma impredecible */
+  -webkit-text-size-adjust: 100%;
+}
+
 .section-wrap {
   width: min(1120px, calc(100% - 64px));
   margin-inline: auto;
